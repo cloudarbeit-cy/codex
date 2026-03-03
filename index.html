@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ernährungstracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Ernährungstracker</p>
+      <h1>Deine Ernährung im Blick behalten</h1>
+      <p class="subhead">Plane Mahlzeiten, tracke Makros und beobachte deinen Fortschritt.</p>
+    </div>
+    <button class="primary" id="addSample">Beispieldaten laden</button>
+  </header>
+
+  <main>
+    <section class="grid">
+      <article class="card">
+        <h2>Heutige Zusammenfassung</h2>
+        <div class="summary" id="summary">
+          <div>
+            <span>Kalorien</span>
+            <strong id="sumCalories">0 kcal</strong>
+          </div>
+          <div>
+            <span>Protein</span>
+            <strong id="sumProtein">0 g</strong>
+          </div>
+          <div>
+            <span>Kohlenhydrate</span>
+            <strong id="sumCarbs">0 g</strong>
+          </div>
+          <div>
+            <span>Fett</span>
+            <strong id="sumFat">0 g</strong>
+          </div>
+        </div>
+        <div class="progress">
+          <div>
+            <label for="goalCalories">Kalorienziel</label>
+            <progress id="goalCalories" value="0" max="2000"></progress>
+          </div>
+          <div>
+            <label for="goalProtein">Proteinziel</label>
+            <progress id="goalProtein" value="0" max="150"></progress>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Mahlzeit hinzufügen</h2>
+        <form id="mealForm" class="meal-form">
+          <div class="form-row">
+            <label for="mealName">Mahlzeit</label>
+            <input id="mealName" name="mealName" type="text" placeholder="z.B. Frühstück" required />
+          </div>
+          <div class="form-row">
+            <label for="mealTime">Zeitpunkt</label>
+            <input id="mealTime" name="mealTime" type="time" required />
+          </div>
+          <div class="form-row">
+            <label for="mealDate">Datum</label>
+            <input id="mealDate" name="mealDate" type="date" required />
+          </div>
+          <div class="form-row">
+            <label for="mealCalories">Kalorien (kcal)</label>
+            <input id="mealCalories" name="mealCalories" type="number" min="0" step="1" required />
+          </div>
+          <div class="form-row">
+            <label for="mealProtein">Protein (g)</label>
+            <input id="mealProtein" name="mealProtein" type="number" min="0" step="0.1" required />
+          </div>
+          <div class="form-row">
+            <label for="mealCarbs">Kohlenhydrate (g)</label>
+            <input id="mealCarbs" name="mealCarbs" type="number" min="0" step="0.1" required />
+          </div>
+          <div class="form-row">
+            <label for="mealFat">Fett (g)</label>
+            <input id="mealFat" name="mealFat" type="number" min="0" step="0.1" required />
+          </div>
+          <button class="primary" type="submit">Eintrag speichern</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="table-header">
+        <h2>Deine Einträge</h2>
+        <div class="filters">
+          <label>
+            Tag
+            <input type="date" id="filterDate" />
+          </label>
+          <button class="ghost" id="clearFilter">Filter zurücksetzen</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Mahlzeit</th>
+            <th>Zeit</th>
+            <th>Kalorien</th>
+            <th>Protein</th>
+            <th>Carbs</th>
+            <th>Fett</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="entries"></tbody>
+      </table>
+      <p class="empty" id="emptyState">Noch keine Einträge. Starte mit deiner ersten Mahlzeit.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
