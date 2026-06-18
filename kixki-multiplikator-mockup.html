@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIxKI.de – KI-Multiplikator (Design-Mockup)</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121a33;
+      --card: #151f3d;
+      --primary: #5fe3ff;
+      --accent: #8b7bff;
+      --text: #eaf1ff;
+      --muted: #9fb0d6;
+      --ok: #42e6a4;
+      --warn: #ffd166;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(5, 10, 25, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(95,227,255,.16), transparent 35%),
+        radial-gradient(circle at 80% 0%, rgba(139,123,255,.16), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container { width: min(1140px, 92vw); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,0.72);
+      border-bottom: 1px solid rgba(159,176,214,0.18);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .brand-badge {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 6px 24px rgba(95,227,255,.35);
+    }
+
+    .menu { display: flex; gap: 24px; color: var(--muted); font-size: .95rem; }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #79efff);
+      color: #061425;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 32px;
+      padding: 72px 0 46px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(95,227,255,.12);
+      color: var(--primary);
+      border: 1px solid rgba(95,227,255,.35);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: .82rem;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4.2vw, 3.4rem);
+      line-height: 1.08;
+    }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 58ch; }
+
+    .hero-card {
+      background: linear-gradient(175deg, rgba(95,227,255,.15), rgba(139,123,255,.08) 40%, rgba(21,31,61,.9));
+      border: 1px solid rgba(159,176,214,.22);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .kpi {
+      background: rgba(11,16,32,.7);
+      border: 1px solid rgba(159,176,214,.18);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .kpi small { color: var(--muted); }
+    .kpi strong { display: block; font-size: 1.3rem; margin-top: 6px; }
+
+    section { padding: 34px 0; }
+    .section-title { margin: 0 0 14px; font-size: 1.45rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid rgba(159,176,214,.16);
+      box-shadow: var(--shadow);
+    }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .78rem;
+      border: 1px solid rgba(255,255,255,.18);
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 10px;
+    }
+    .step {
+      background: var(--bg-soft);
+      border: 1px solid rgba(159,176,214,.16);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+    }
+    .state-ok { color: var(--ok); }
+    .state-warn { color: var(--warn); }
+
+    footer {
+      padding: 36px 0 58px;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .menu { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge"></div>
+        KIxKI.de · KI-Multiplikator
+      </div>
+      <nav class="menu">
+        <span>Produkt</span>
+        <span>Use Cases</span>
+        <span>Ressourcen</span>
+        <span>Kontakt</span>
+      </nav>
+      <button class="btn btn-primary">Demo anfragen</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill">⚡ AI-first Workflows für Teams</div>
+        <h1>Der KI‑Multiplikator für <br/>Wissen, Prozesse und Wirkung.</h1>
+        <p class="lead">
+          Dieses Mockup zeigt eine moderne Landingpage für KIxKI.de mit Fokus auf
+          Mehrwertkommunikation: KI-Einführung, Automatisierung und Skalierung für KMU.
+        </p>
+        <div style="display:flex; gap:12px; margin-top:22px;">
+          <button class="btn btn-primary">Kostenfreie Analyse</button>
+          <button class="btn" style="background:transparent; color:var(--text); border:1px solid rgba(159,176,214,.35)">Use Cases ansehen</button>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <strong>Live-Dashboard (Mock)</strong>
+        <p style="color:var(--muted); margin-top:8px;">KI-Reifegrad und Hebel pro Unternehmensbereich.</p>
+        <div class="kpi-grid">
+          <div class="kpi"><small>Automatisierung</small><strong>+37%</strong></div>
+          <div class="kpi"><small>Time-to-Insight</small><strong>-52%</strong></div>
+          <div class="kpi"><small>Wissenszugriff</small><strong>24/7</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section>
+      <h2 class="section-title">Drei Kernmodule des KI‑Multiplikators</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="tag">01 · Analyse</div>
+          <h3>KI-Potenzial-Scanner</h3>
+          <p style="color:var(--muted)">Identifiziert Prozesse mit hohem ROI für sofortige KI-Unterstützung.</p>
+        </article>
+        <article class="card">
+          <div class="tag">02 · Umsetzung</div>
+          <h3>Workflow-Automation</h3>
+          <p style="color:var(--muted)">Baut schrittweise AI-Workflows in Vertrieb, Service und Operations auf.</p>
+        </article>
+        <article class="card">
+          <div class="tag">03 · Skalierung</div>
+          <h3>Enablement & Governance</h3>
+          <p style="color:var(--muted)">Schafft Leitplanken, Schulungen und klare Verantwortung im Team.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Roadmap (12 Wochen)</h2>
+      <div class="roadmap">
+        <div class="step"><span>Woche 1–2: Discovery & Zielbild</span><span class="state-ok">Abgeschlossen</span></div>
+        <div class="step"><span>Woche 3–6: Pilot-Use-Cases</span><span class="state-ok">Läuft</span></div>
+        <div class="step"><span>Woche 7–10: Integration in Kernprozesse</span><span class="state-warn">In Planung</span></div>
+        <div class="step"><span>Woche 11–12: Team-Rollout & KPI-Review</span><span class="state-warn">Nächster Schritt</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Design-Mockup für KIxKI.de · KI-Multiplikator · Stand: Mai 2026
+  </footer>
+</body>
+</html>
