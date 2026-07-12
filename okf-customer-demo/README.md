@@ -18,21 +18,25 @@ Die Demo zeigt, wie Unternehmenswissen als normale Markdown-Dateien mit YAML-Fro
 okf-customer-demo/
 ├── README.md
 ├── DEMO-GUIDE.md
+├── DEMO-PROMPTS.md
 ├── AGENTS.md
-├── scripts/
-│   └── validate_okf.py
-└── knowledge_bundle/
+├── validate_okf.py
+└── knowledge-bundle/
     ├── index.md
     ├── log.md
     ├── concepts/
-    ├── tools/
+    │   ├── ki-wissensmanagement.md
+    │   └── open-knowledge-format.md
     ├── playbooks/
-    └── customer-case/
+    │   ├── kunden-onboarding.md
+    │   └── neue-quelle-verarbeiten.md
+    └── policies/
+        └── ki-richtlinie.md
 ```
 
 ## Demo in drei Minuten verstehen
 
-Öffne zuerst [`knowledge_bundle/index.md`](knowledge_bundle/index.md). Diese Datei ist die Landkarte für Menschen und Agenten. Von dort gelangst du zu den einzelnen Wissensseiten.
+Öffne zuerst [`knowledge-bundle/index.md`](knowledge-bundle/index.md). Diese Datei ist die Landkarte für Menschen und Agenten. Von dort gelangst du zu den einzelnen Wissensseiten.
 
 Jede Concept-Datei enthält beispielsweise:
 
@@ -54,7 +58,7 @@ Voraussetzung: Python 3.10 oder neuer.
 
 ```bash
 cd okf-customer-demo
-python scripts/validate_okf.py
+python validate_okf.py
 ```
 
 Der Validator prüft:
@@ -68,11 +72,11 @@ Der Validator prüft:
 
 ### Wissensfrage beantworten
 
-> Lies das Knowledge Bundle im Ordner `knowledge_bundle`. Beantworte die Frage: Wie sollte ein mittelständisches Unternehmen mit KI-Wissensmanagement starten? Nenne die verwendeten Concept-Dateien und trenne Fakten, Empfehlungen und offene Fragen.
+> Lies das Knowledge Bundle im Ordner `knowledge-bundle`. Beantworte die Frage: Wie sollte ein mittelständisches Unternehmen mit KI-Wissensmanagement starten? Nenne die verwendeten Concept-Dateien und trenne Fakten, Empfehlungen und offene Fragen.
 
 ### Neue Quelle einarbeiten
 
-> Verarbeite die neue Quelle gemäß `playbooks/neue-quelle-verarbeiten.md`. Aktualisiere bevorzugt bestehende Concepts, ergänze Citations und schlage einen Eintrag für `log.md` vor. Verändere Raw Facts nicht ohne Beleg.
+> Verarbeite die neue Quelle gemäß `knowledge-bundle/playbooks/neue-quelle-verarbeiten.md`. Aktualisiere bevorzugt bestehende Concepts, ergänze Citations und schlage einen Eintrag für `knowledge-bundle/log.md` vor. Verändere Fakten nicht ohne Beleg.
 
 ### Kundenorientierte Ausgabe
 
