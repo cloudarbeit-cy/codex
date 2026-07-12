@@ -1,24 +1,31 @@
 ---
 okf_version: "0.1"
-title: Muster GmbH KI-Wissensbasis
+title: Cloudarbeit OKF Customer Demo
 description: Demonstrations-Bundle für offenes und agentenlesbares Unternehmenswissen.
 ---
 
-# Muster GmbH – KI-Wissensbasis
+# Cloudarbeit – offene KI-Wissensbasis
+
+Diese Datei ist die Landkarte des Knowledge Bundles. Menschen und KI-Agenten können von hier aus gezielt zu den relevanten Wissensobjekten navigieren.
+
+## Konzepte
+
+- [KI-Wissensmanagement](concepts/ki-wissensmanagement.md) – Aufbau einer gepflegten Wissensgrundlage für Menschen und KI-Agenten.
+- [Open Knowledge Format](concepts/open-knowledge-format.md) – Offenes Format aus Markdown, YAML-Metadaten, Links und Quellen.
+
+## Playbooks
+
+- [Kunden-Onboarding](playbooks/kunden-onboarding.md) – Beispiel für einen begrenzten Kundenpilot.
+- [Neue Quelle verarbeiten](playbooks/neue-quelle-verarbeiten.md) – Kontrollierter Prozess zur Übernahme neuer Informationen.
 
 ## Richtlinien
 
-- [KI-Nutzungsrichtlinie](policies/ki-nutzungsrichtlinie.md) – Regeln für den sicheren Einsatz generativer KI.
+- [KI-Richtlinie](policies/ki-richtlinie.md) – Beispielregeln für einen sicheren und nachvollziehbaren KI-Einsatz.
 
-## Prozesse
+## Änderungsverlauf
 
-- [Freigabe eines KI-Anwendungsfalls](processes/ki-use-case-freigabe.md) – Rollen, Prüfschritte und Entscheidung.
-- [Onboarding neuer Mitarbeitender](processes/onboarding.md) – Standardablauf für einen sicheren Start.
+- [Log](log.md) – Chronologische Änderungen am Knowledge Bundle.
 
-## Rollen
+## Demo-Frage
 
-- [AI Owner](roles/ai-owner.md) – Verantwortet KI-Anwendungsfälle und deren Betrieb.
-
-## Überblick
-
-Dieses Bundle ist eine kompakte Kundendemo. Es zeigt, wie Richtlinien, Prozesse und Rollen als offene Markdown-Dateien mit Metadaten, Links und Quellen organisiert werden können.
+> Wie sollte ein mittelständisches Unternehmen mit KI-Wissensmanagement starten? Nenne die verwendeten Wissensseiten, trenne Fakten von Empfehlungen und markiere offene Fragen.
