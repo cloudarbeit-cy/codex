@@ -25,7 +25,7 @@ Frage an den Kunden:
 
 ### Minute 2–4: Das offene Knowledge Bundle
 
-Öffne `knowledge_bundle/index.md`.
+Öffne `knowledge-bundle/index.md`.
 
 Erkläre:
 
@@ -35,7 +35,7 @@ Erkläre:
 - Markdown bleibt für Menschen direkt lesbar.
 - Git dokumentiert jede Änderung.
 
-Öffne anschließend `concepts/ki-wissensmanagement.md` und zeige Metadaten, Querverweise und Citations.
+Öffne anschließend `knowledge-bundle/concepts/ki-wissensmanagement.md` und zeige Metadaten, Querverweise und Citations.
 
 ### Minute 4–6: KI arbeitet auf derselben Wissensbasis
 
@@ -51,7 +51,7 @@ Der sichtbare Unterschied zu einem normalen Chatbot: Der Agent arbeitet nicht nu
 
 ### Minute 6–8: Neue Information kontrolliert einarbeiten
 
-Öffne `playbooks/neue-quelle-verarbeiten.md`.
+Öffne `knowledge-bundle/playbooks/neue-quelle-verarbeiten.md`.
 
 Zeige den Prozess:
 
@@ -70,7 +70,7 @@ Damit wird aus einfachem RAG ein gepflegter Wissensprozess.
 Führe lokal aus:
 
 ```bash
-python scripts/validate_okf.py
+python validate_okf.py
 ```
 
 Erkläre, dass später weitere Prüfungen ergänzt werden können:
